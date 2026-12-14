@@ -1,0 +1,55 @@
+/* Cetak: A4 landscape */
+@page {
+  size: A4 landscape;
+  margin: 8mm;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    background: #fff;
+    font-size: 12px;
+  }
+
+  .no-print,
+  .topbar {
+    display: none !important;
+  }
+
+  .wrap {
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .sheet-scroll {
+    overflow: visible;
+    padding: 0;
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  .sheet {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .grid-table th {
+    background: #f4f4f4;
+  }
+
+  .grid-table .c-ket textarea {
+    overflow: hidden;
+  }
+
+  .sheet,
+  .sign,
+  .grid-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
