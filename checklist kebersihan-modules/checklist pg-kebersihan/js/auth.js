@@ -1,8 +1,8 @@
-
 import { sb } from './config.js';
 import { $, refresh } from './database.js';
 import { state } from './state.js';
 import { setRole } from './main.js';
+import { renderAll } from './render.js';
 
 export function showLogin() {
   let overlay = $('loginOv');
@@ -81,6 +81,7 @@ async function doLogin() {
 
     setRole('sup');
     await refresh();
+    renderAll();
 
   } catch (e) {
     $('loginErr').textContent = 'Gagal login: ' + e.message;
@@ -100,6 +101,7 @@ export function initAuth() {
     await sb.auth.signOut();
     setRole('ob');
     await refresh();
+    renderAll();
   };
 
   $('panelSup').insertBefore(out, $('panelSup').firstChild);
