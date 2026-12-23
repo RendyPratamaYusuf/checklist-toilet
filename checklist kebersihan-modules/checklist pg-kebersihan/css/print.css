@@ -53,3 +53,7 @@
     page-break-inside: avoid;
   }
 }
+
+@media print {
+  #nl-badge-frame { display: none !important; }
+}
