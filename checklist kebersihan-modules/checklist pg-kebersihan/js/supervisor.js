@@ -1,6 +1,7 @@
 import { sb } from './config.js';
 import { db } from './state.js';
 import { $, must, toast } from './database.js';
+import { pilihLokasi, simpanLokasi, pasangTombolLokasi } from './lokasi.js';
 
 /* ---------------------------------------------------------------
    Dialog PIN (tengah layar, menggantikan alert/confirm bawaan browser)
@@ -190,7 +191,8 @@ export async function addPetugas() {
     return;
   }
 
-  try {
+  // Petugas baru wajib dipilihkan lokasi dulu
+  pilihLokasi(name, [], async function (daftar) {
     await must(
       sb.from('petugas').insert({ nama: name })
     );
@@ -198,10 +200,14 @@ export async function addPetugas() {
     db.petugas.push(name);
     $('namaBaru').value = '';
 
+    try {
+      await simpanLokasi(name, daftar);
+    } catch (e) {
+      toast('Nama tersimpan, tapi lokasi gagal disimpan. Tekan "Atur lokasi".', false);
+    }
+
     renderPetugasLists();
-  } catch (e) {
-    toast('Gagal menambah nama: ' + (e.message || e), false);
-  }
+  });
 }
 
 export function renderPetugasLists() {
@@ -254,4 +260,6 @@ export function renderPetugasLists() {
     li.appendChild(deleteButton);
     list.appendChild(li);
   });
+
+  pasangTombolLokasi();
 }
