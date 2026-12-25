@@ -1,4 +1,3 @@
-
 import { sb } from './config.js';
 import { PARAMS, MONTHS, LOKASI, LOK } from './constants.js';
 import { state, getForm } from './state.js';
@@ -18,9 +17,11 @@ import {
 
 import { renderAll, renderSheet } from './render.js';
 import { showLogin, initAuth } from './auth.js';
+import { bebaskanLokasi } from './lokasi.js';
 
 export function setRole(role) {
   state.role = role;
+  if (role === 'sup') bebaskanLokasi();
 
   $('tabOb').classList.toggle('active', role === 'ob');
   $('tabSup').classList.toggle('active', role === 'sup');
