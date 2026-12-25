@@ -1,9 +1,9 @@
-
 import { sb } from './config.js';
 import { PARAMS, MONTHS } from './constants.js';
 import { state, getForm, okPin, setOkPin } from './state.js';
 import { $, must, deviceId } from './database.js';
 import { renderSheet } from './render.js';
+import { batasiLokasi, bebaskanLokasi } from './lokasi.js';
 
 let pinLocked = false;
 let pinTimer = null;
@@ -122,6 +122,7 @@ export async function verifyPin() {
     if (!result.ok) {
       setOkPin('');
       $('obForm').hidden = true;
+      bebaskanLokasi();
 
       const lock = /(\d+) detik/.exec(result.error || '');
 
@@ -133,6 +134,7 @@ export async function verifyPin() {
       }
     } else {
       setOkPin(pin);
+      await batasiLokasi(pin);
 
       $('namaOb').textContent = 'Halo, ' + result.nama;
       message.textContent = '';
@@ -216,6 +218,7 @@ export async function saveOb() {
       setOkPin('');
       $('pinOb').value = '';
       $('obForm').hidden = true;
+      bebaskanLokasi();
 
       const message = $('msgPin');
 
